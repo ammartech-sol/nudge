@@ -17,3 +17,4 @@ local.properties
 *.safetensors
 *.gguf
 *.bin
+*.tflite
