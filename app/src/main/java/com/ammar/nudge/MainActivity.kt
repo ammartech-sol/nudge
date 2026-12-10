@@ -20,6 +20,7 @@ class MainActivity : AppCompatActivity() {
             return
         }
 
+        Thread { ModelSmokeTest.run(applicationContext) }.start()
         setContentView(R.layout.activity_main)
         findViewById<TextView>(R.id.greetingText).text = "Hi, $name"
     }
