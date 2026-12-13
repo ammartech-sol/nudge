@@ -10,7 +10,7 @@ SPEC = {
     "draft_text":            {"body": "text"},
     "add_note":              {"text": "text"},
     "add_todo":              {"text": "text"},
-    "show_on_map":           {"query": "text"},
+    "show_on_map":           {"query": "text", "mode": "text"},
 }
 
 _DESC = {
@@ -21,6 +21,7 @@ _DESC = {
     "body": "Message text only",
     "text": "The text to save",
     "query": "Place name or address",
+    "mode": "place to show a place, directions to get a route",
 }
 _TYPE = {"time": "string", "date": "string", "int": "integer", "text": "string"}
 
@@ -46,7 +47,7 @@ TOOLS = [
     _tool("draft_text", "Opens the messaging app with the text prefilled. The user picks the recipient."),
     _tool("add_note", "Saves a note."),
     _tool("add_todo", "Adds an item to the to-do list."),
-    _tool("show_on_map", "Shows a place on the map."),
+    _tool("show_on_map", "Shows a place on the map or gets directions to it."),
     {"type": "function", "function": {
         "name": "ask", "description": "Asks for one missing detail before acting.",
         "parameters": {"type": "object", "properties": _ask_props, "required": ["tool", "field"]}}},

@@ -1,7 +1,8 @@
-# Nudge labeling rules (v1)
+# Nudge labeling rules (v2)
 
 Every request gets exactly one output: act, ask or decline.
 The tools and argument formats are in contract.py.
+Requests are in English only. Urdu and Roman Urdu are out of scope.
 
 ## Act
 Act when all of these are true:
@@ -17,35 +18,42 @@ Ask for ONE field only, in this order:
 2. ampm
 3. date
 4. time (only when no hour was given at all)
-   Include the arguments already known. The app finds the next missing one in code.
+
+Include the arguments already known. The app finds the next missing one in code.
+In ask(ampm), leave the date out if the user gave no day. The app adds it after the answer.
 
 ## Decline
-- no_tool: nothing fits (flights, calls, email, WhatsApp, weather, questions, chat, or a statement with no request)
-- unsupported_feature: a tool fits but cannot do part of it (repeating alarms, inviting people, location reminders, several actions in one request, an alarm whose named day is not the next time that clock time occurs)
+- no_tool: nothing fits (flights, calls, email, WhatsApp, weather, questions, chat, a statement with no request, and requests to cancel, delete, read or list things, because every tool only creates something).
+- unsupported_feature: a tool fits but cannot do part of it (repeating alarms, inviting people, location reminders, several actions in one request, an alarm whose named day is not the next time that clock time occurs).
+- A label the tool cannot carry ("alarm for the gym", "pasta timer") is ignored, not declined. Decline only when the missing feature changes what happens. "lunch with Sam" is just a title. Only an explicit invite ("invite Sam to lunch") is unsupported_feature.
 
 ## Times
-- Explicit am/pm, 24-hour (18:30, at 18), noon and midnight: act.
+- Explicit am/pm, 24-hour (18:30, at 18), noon and midnight: act. 12 am is 00:00 and 12 pm is 12:00.
+- Spoken forms are converted first: "half past 6" is 6:30 and "quarter to 7" is 6:45. Then the rules below apply.
 - A bare hour from 1 to 12 (at 6, 6:30): ask(ampm), with time filled in as the 12-hour reading (06:30).
-- A period word settles it: morning is am; afternoon, evening and tonight are pm.
+- A period word settles it: morning is am; afternoon, evening and tonight are pm. "At night" is pm for hours 6 to 11 and am for hours 12 to 5.
 - Vague times (later, after lunch): ask(time).
 - A relative alarm ("alarm in 30 minutes", "wake me in 2 hours") is set_alarm with the current time plus that offset, as 24-hour HH:MM. The current time comes from the prompt, to the minute. An offset of 24 hours or more is decline(unsupported_feature). The word "timer" always means set_timer.
+- A timer length with no unit means minutes ("timer for 5" is 300 seconds). "Half an hour" is 1800, "an hour and a half" is 5400, and compound lengths add up. "Set a timer" with no length is ask(seconds).
 
 ## Dates
-- today and tonight mean today. tomorrow means today plus 1.
+- today and tonight mean today. tomorrow means today plus 1. "In 3 days" means today plus 3.
 - A weekday name, with or without "next" or "this" (Friday, next Friday), means the first such day after today. The card shows the full date so the user can Edit it.
-- A month plus day (Dec 20) means its next occurrence.
-- A day number alone (the 20th) leads to ask(date).
-- A date in the past leads to ask(date).
-- Calendar events need a date and a time, so no day word at all means ask(date).
+- A month plus day (Dec 20) means that date this year if it is today or still ahead, otherwise next year.
+- A day number alone (the 20th) means the next such day after today: this month if it is still ahead, otherwise next month. If a month has no such day (the 31st), use the next month that has it.
+- A calendar event with a clock time but no day takes the next time that clock time occurs: today if it is still ahead of the current time, otherwise tomorrow. A calendar event with no day and no time asks for the date.
+- A date in the past (yesterday, last Friday) leads to ask(date).
+- Vague dates (next week, this weekend, sometime) lead to ask(date).
 
 ## Tool choice
-- "remind me to X" with a day or time becomes a calendar event.
-- note, write down, remember that become add_note.
+- "remind me to X" or "remember to X" with a day or time becomes a calendar event. With no day and no time, it asks for the date.
+- note, write down, "remember that X" become add_note.
 - to-do, task, add X to my list become add_todo.
-- directions to, navigate to become show_on_map.
-- "alarm in 30 minutes" becomes set_timer.
+- show_on_map has a mode. show, find, where is, "open X on the map" use mode place. navigate, directions, route, "how do I get to" use mode directions.
+- "alarm" and "wake me" mean set_alarm. "timer" means set_timer.
 
 ## Arguments
 - Copy the user's wording. Do not polish it.
 - title is the event without its time words. body is the message text only.
+- mode is exactly place or directions.
 - Messy phrasing and typos still act if the meaning is clear.
