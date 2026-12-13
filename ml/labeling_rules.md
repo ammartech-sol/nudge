@@ -28,6 +28,7 @@ Ask for ONE field only, in this order:
 - A bare hour from 1 to 12 (at 6, 6:30): ask(ampm), with time filled in as the 12-hour reading (06:30).
 - A period word settles it: morning is am; afternoon, evening and tonight are pm.
 - Vague times (later, after lunch): ask(time).
+- A relative alarm ("alarm in 30 minutes", "wake me in 2 hours") is set_alarm with the current time plus that offset, as 24-hour HH:MM. The current time comes from the prompt, to the minute. An offset of 24 hours or more is decline(unsupported_feature). The word "timer" always means set_timer.
 
 ## Dates
 - today and tonight mean today. tomorrow means today plus 1.
