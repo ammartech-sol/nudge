@@ -19,3 +19,7 @@ local.properties
 *.bin
 *.tflite
 __pycache__/
+ml/data/pool.jsonl
+ml/data/preds*.jsonl
+ml/data/review.csv
+ml/data/similar_ids.txt
