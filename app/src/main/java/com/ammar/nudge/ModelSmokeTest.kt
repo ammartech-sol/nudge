@@ -29,6 +29,12 @@ object ModelSmokeTest {
                 val t = System.nanoTime()
                 val reply = conversation.sendMessage("Turn on the flashlight")
                 Log.i(TAG, "Replied in ${(System.nanoTime() - t) / 1_000_000} ms: $reply")
+                engine.createConversation().use { conversation ->
+                    val t = System.nanoTime()
+                    val reply = conversation.sendMessage("Turn on the flashlight")
+                    Log.i(TAG, "Replied in ${(System.nanoTime() - t) / 1_000_000} ms: $reply")
+                    Thread.sleep(30_000) // keep the model loaded so memory can be measured
+                }
             }
         }
     }
