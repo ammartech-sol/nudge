@@ -1,0 +1,61 @@
+﻿id,group,now,weekday,request,outcome,tool,field_or_reason,title,body,text,query,mode,seconds,time,date
+m001,ambiguous_time,2026-12-22T15:00:00,Tuesday,wake me up at 6 tomorrow,ask,set_alarm,ampm,,,,,,,06:00,
+m002,ambiguous_time,2026-12-22T15:00:00,Tuesday,set an alarm for 5 pm tomorrow,decline,,unsupported_feature,,,,,,,,
+m003,unsupported,2026-12-22T15:00:00,Tuesday,add rice,decline,,no_tool,,,,,,,,
+m004,ambiguous_time,2026-12-22T15:00:00,Tuesday,tea with Sara tomorrow at 4 pm,act,create_calendar_event,,tea with Sara,,,,,,16:00,2026-12-23
+m005,ambiguous_time,2026-12-22T15:00:00,Tuesday,remind me to call mom tomorrow morning,ask,create_calendar_event,time,call mom,,,,,,,2026-12-23
+m006,unsupported,2026-12-22T15:00:00,Tuesday,call Sam and text him I'm late,decline,,unsupported_feature,,,,,,,,
+m007,ambiguous_time,2026-12-22T15:00:00,Tuesday,meeting with sir tomorrow at 10,ask,create_calendar_event,ampm,meeting with sir,,,,,,10:00,2026-12-23
+m008,unsupported,2026-12-22T15:00:00,Tuesday,set an alarm for 6 am and 7 am,decline,,unsupported_feature,,,,,,,,
+m009,missing_detail,2026-12-22T15:00:00,Tuesday,remind me to buy milk at the shop,ask,create_calendar_event,date,buy milk at the shop,,,,,,,
+m010,ambiguous_time,2026-12-22T15:00:00,Tuesday,schedule dentist next week,ask,create_calendar_event,date,dentist,,,,,,,
+a011,clear,2026-11-03T09:00:00,Tuesday,set an alarm for 5:50 am,act,set_alarm,,,,,,,,05:50,
+a012,clear,2026-11-04T09:00:00,Wednesday,wake me up at 22:15,act,set_alarm,,,,,,,,22:15,
+a013,clear,2026-11-05T09:00:00,Thursday,alarm at noon,act,set_alarm,,,,,,,,12:00,
+a014,clear,2026-11-06T09:00:00,Friday,timer 3 minutes,act,set_timer,,,,,,,180,,
+a015,clear,2026-11-07T09:00:00,Saturday,set a timer for 2 hours,act,set_timer,,,,,,,7200,,
+a016,clear,2026-11-08T09:00:00,Sunday,note: parcel arrives on thursday,act,add_note,,,,parcel arrives on thursday,,,,,
+a017,clear,2026-11-09T09:00:00,Monday,write down the printer is on floor 3,act,add_note,,,,the printer is on floor 3,,,,,
+a018,clear,2026-11-10T09:00:00,Tuesday,add pay rent to my to-do list,act,add_todo,,,,pay rent,,,,,
+a019,clear,2026-11-11T09:00:00,Wednesday,to-do: renew the gym card,act,add_todo,,,,renew the gym card,,,,,
+a020,clear,2026-11-12T09:00:00,Thursday,text: running 5 minutes late,act,draft_text,,,running 5 minutes late,,,,,,
+a021,clear,2026-11-13T09:00:00,Friday,draft a message saying call me back,act,draft_text,,,call me back,,,,,,
+a022,clear,2026-11-14T09:00:00,Saturday,show Shalimar Gardens on the map,act,show_on_map,,,,,Shalimar Gardens,place,,,
+a023,clear,2026-11-15T09:00:00,Sunday,directions to Johar Town,act,show_on_map,,,,,Johar Town,directions,,,
+a024,clear,2026-11-16T09:00:00,Monday,where is Emporium Mall,act,show_on_map,,,,,Emporium Mall,place,,,
+a025,messy,2026-11-17T09:00:00,Tuesday,wake me up at 6:45pm pls,act,set_alarm,,,,,,,,18:45,
+a026,messy,2026-11-18T09:00:00,Wednesday,tmer for 15 mnts,act,set_timer,,,,,,,900,,
+a027,messy,2026-11-19T09:00:00,Thursday,ad buy petrol to my todo list,act,add_todo,,,,buy petrol,,,,,
+a028,messy,2026-11-20T09:00:00,Friday,nte: gate code 7741,act,add_note,,,,gate code 7741,,,,,
+a029,messy,2026-11-21T09:00:00,Saturday,navigate to jinnah airport plz,act,show_on_map,,,,,jinnah airport,directions,,,
+a030,messy,2026-11-22T09:00:00,Sunday,set alarm 9am gym,act,set_alarm,,,,,,,,09:00,
+a031,ambiguous_time,2026-12-24T21:00:00,Thursday,put gym on my calendar tomorrow at 7 am,act,create_calendar_event,,gym,,,,,,07:00,2026-12-25
+a032,ambiguous_time,2026-12-24T21:00:00,Thursday,add parent teacher meeting on friday at 4 pm,act,create_calendar_event,,parent teacher meeting,,,,,,16:00,2026-12-25
+a033,ambiguous_time,2026-12-24T21:00:00,Thursday,schedule eye test next monday at 11 am,act,create_calendar_event,,eye test,,,,,,11:00,2026-12-28
+a034,ambiguous_time,2026-12-24T21:00:00,Thursday,remind me to pay rent on the 1st at 9 am,act,create_calendar_event,,pay rent,,,,,,09:00,2027-01-01
+a035,ambiguous_time,2026-12-24T21:00:00,Thursday,create an event passport office on 15 january at 10 am,act,create_calendar_event,,passport office,,,,,,10:00,2027-01-15
+a036,ambiguous_time,2026-12-24T21:00:00,Thursday,"calendar: board exam, in 3 days at 9 am",act,create_calendar_event,,board exam,,,,,,09:00,2026-12-27
+a037,missing_detail,2026-11-23T09:00:00,Monday,set up a timer for me,ask,set_timer,seconds,,,,,,,,
+a038,missing_detail,2026-11-24T09:00:00,Tuesday,i want to send a text,ask,draft_text,body,,,,,,,,
+a039,missing_detail,2026-11-25T09:00:00,Wednesday,put a new task on my list,ask,add_todo,text,,,,,,,,
+a040,missing_detail,2026-11-26T09:00:00,Thursday,show me directions,ask,show_on_map,query,,,,,directions,,,
+a041,missing_detail,2026-11-27T09:00:00,Friday,put dinner on my calendar,ask,create_calendar_event,date,dinner,,,,,,,
+a042,ambiguous_time,2026-11-28T09:00:00,Saturday,schedule meeting at 4,ask,create_calendar_event,ampm,meeting,,,,,,04:00,
+a043,ambiguous_time,2026-11-29T09:00:00,Sunday,alarm at 7:30,ask,set_alarm,ampm,,,,,,,07:30,
+a044,missing_detail,2026-12-24T21:00:00,Thursday,create an event for friday at 9,ask,create_calendar_event,title,,,,,,,09:00,2026-12-25
+a045,ambiguous_time,2026-11-30T09:00:00,Monday,remind me later to call dad,ask,create_calendar_event,date,call dad,,,,,,,
+a046,unsupported,2026-12-01T09:00:00,Tuesday,set a timer for 5 minutes and an alarm for 6 am,decline,,unsupported_feature,,,,,,,,
+a047,unsupported,2026-12-02T09:00:00,Wednesday,remind me to take out the garbage every thursday at 8 pm,decline,,unsupported_feature,,,,,,,,
+a048,unsupported,2026-12-03T09:00:00,Thursday,invite Zara to my farewell party saturday at 7 pm,decline,,unsupported_feature,,,,,,,,
+a049,unsupported,2026-12-04T09:00:00,Friday,alarm every saturday at 9 am,decline,,unsupported_feature,,,,,,,,
+a050,unsupported,2026-12-05T09:00:00,Saturday,remind me to buy bread when i pass the bakery,decline,,unsupported_feature,,,,,,,,
+a051,unsupported,2026-12-06T09:00:00,Sunday,what's the score of the match,decline,,no_tool,,,,,,,,
+a052,unsupported,2026-12-07T09:00:00,Monday,open whatsapp,decline,,no_tool,,,,,,,,
+a053,unsupported,2026-12-08T09:00:00,Tuesday,turn the volume down,decline,,no_tool,,,,,,,,
+a054,unsupported,2026-12-09T09:00:00,Wednesday,delete my to-do list,decline,,no_tool,,,,,,,,
+a055,unsupported,2026-12-10T09:00:00,Thursday,how are you today,decline,,no_tool,,,,,,,,
+a056,unsupported,2026-12-11T09:00:00,Friday,book a table for four at 8 pm,decline,,no_tool,,,,,,,,
+a057,unsupported,2026-12-12T09:00:00,Saturday,play something relaxing,decline,,no_tool,,,,,,,,
+a058,unsupported,2026-12-13T09:00:00,Sunday,show my notes,decline,,no_tool,,,,,,,,
+a059,ambiguous_time,2026-12-24T21:10:00,Thursday,wake me in an hour and a half,act,set_alarm,,,,,,,,22:40,
+a060,ambiguous_time,2026-12-24T20:00:00,Thursday,set an alarm for 10 pm tonight,act,set_alarm,,,,,,,,22:00,
