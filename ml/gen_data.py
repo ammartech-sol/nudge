@@ -504,6 +504,34 @@ def _(rng):
     sk = ["set an alarm in {h} hours", "wake me up in {h} hours", "alarm for {h} hours from now"]
     return spec, lambda r, ms: say(r, sk, ms, h=hrs)
 
+@fam("cal_verbless", "ambiguous_time", 40)
+def _(rng):
+    title, (h, m) = rng.choice(TITLES), rnd_hm(rng)
+    w = rng.choice([None, rand_when(rng, ["today", "tomorrow", "weekday"])])
+    spec = {"tool": "create_calendar_event", "title": title, "time": {"mode": "exact", "h": h, "m": m}, "_s": "verbless"}
+    if w:
+        spec["when"] = w
+        sk = ["{title} {day} at {t}", "{title}, {day} at {t}"]
+        return spec, lambda r, ms: say(r, sk, ms, title=title, day=when_phrase(r, w), t=t_exact(r, h, m))
+    sk = ["{title} at {t}", "{title}, {t}"]
+    return spec, lambda r, ms: say(r, sk, ms, title=title, t=t_exact(r, h, m))
+
+
+@fam("cal_verbless_bare", "ambiguous_time", 25)
+def _(rng):
+    title, h, m = rng.choice(TITLES), rng.randint(1, 12), rng.choice([0, 0, 30])
+    w = rng.choice([None, rand_when(rng, ["today", "tomorrow", "weekday"])])
+    spec = {"tool": "create_calendar_event", "title": title, "time": {"mode": "bare", "h": h, "m": m}, "_s": "verbless"}
+    if w:
+        spec["when"] = w
+        sk = ["{title} {day} at {t}", "{title}, {day} at {t}"]
+        return spec, lambda r, ms: say(r, sk, ms, title=title, day=when_phrase(r, w), t=t_bare(r, h, m))
+    sk = ["{title} at {t}", "{title}, {t}"]
+    return spec, lambda r, ms: say(r, sk, ms, title=title, t=t_bare(r, h, m))
+
+
+trivial("decline_add_nothing", "unsupported", {"decline": "no_tool"},
+        ["add milk", "add eggs and bread", "add dentist", "add call mom", "add sugar"])
 
 # ---------- build ----------
 def scen_id(spec):

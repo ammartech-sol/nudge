@@ -26,6 +26,7 @@ In ask(ampm), leave the date out if the user gave no day. The app adds it after 
 - no_tool: nothing fits (flights, calls, email, WhatsApp, weather, questions, chat, a statement with no request, and requests to cancel, delete, read or list things, because every tool only creates something).
 - unsupported_feature: a tool fits but cannot do part of it (repeating alarms or events, inviting people, location reminders, several actions in one request, an alarm whose named day is not the next time that clock time occurs).
 - A label the tool cannot carry ("alarm for the gym", "pasta timer") is ignored, not declined. Decline only when the missing feature changes what happens. "lunch with Sam" is just a title. Only an explicit invite ("invite Sam to lunch") is unsupported_feature.
+- "add X" with no list, note, task or calendar named ("add milk") is no_tool.
 
 ## Times
 - Explicit am/pm, 24-hour (18:30, at 18), noon and midnight: act. 12 am is 00:00 and 12 pm is 12:00.
@@ -53,6 +54,7 @@ In ask(ampm), leave the date out if the user gave no day. The app adds it after 
 - to-do, task, add X to my list become add_todo.
 - show_on_map has a mode. show, find, where is, "open X on the map" use mode place. navigate, directions, route, "how do I get to", "take me to X", "get me to X" and "I want to go to X" use mode directions.
 - "alarm" and "wake me" mean set_alarm. "timer" means set_timer.
+- A phrase that is only an event title and a clock time, with or without a day ("lunch with Sam tomorrow at 1 pm", "dentist at 6"), is a calendar event request. A bare hour asks AM or PM as usual.
 
 ## Arguments
 - Copy the user's wording. Do not polish it.
