@@ -8,6 +8,7 @@
     android:padding="20dp">
 
     <TextView
+        android:id="@+id/titleText"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:text="History"
@@ -16,10 +17,11 @@
         android:textStyle="bold" />
 
     <TextView
+        android:id="@+id/subtitleText"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_marginTop="4dp"
-        android:text="Confirmed actions, newest first. Kept in memory for now, Room comes later."
+        android:text=""
         android:textColor="#6B7280"
         android:textSize="14sp" />
 
@@ -39,7 +41,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_gravity="center"
-            android:text="Nothing confirmed yet"
+            android:text="Nothing here yet"
             android:textColor="#9CA3AF"
             android:textSize="16sp" />
     </FrameLayout>
